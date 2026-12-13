@@ -1,29 +1,28 @@
 package me.jddev0.epbop.datagen;
 
+import me.jddev0.ep.registry.EPRegistries;
 import me.jddev0.epbop.EnergizedPowerBOPMod;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.data.DataGenerator;
-import net.minecraft.data.PackOutput;
+import me.jddev0.epbop.datagen.recipe.ModRecipeGenerator;
+import me.jddev0.epbop.soil.EPBOPSoilTypes;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
-
-import java.util.concurrent.CompletableFuture;
+import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
 
 @EventBusSubscriber(modid = EnergizedPowerBOPMod.MODID)
 public class EnergizedPowerBOPDataGenerators {
     @SubscribeEvent
     public static void gatherData(GatherDataEvent.Client event) {
-        DataGenerator generator = event.getGenerator();
-        PackOutput output = generator.getPackOutput();
+        //Dummy rename to better match Fabric
+        GatherDataEvent.Client pack = event;
 
-        CompletableFuture<HolderLookup.Provider> lookupProvider =
-                generator.addProvider(true, ModRegistriesProvider.create(output, event.getWorldLookupProvider())).
-                        getRegistryProvider();
+        pack.addProvider(ModSoilTypeTagProvider::new);
+    }
 
-        generator.addProvider(true, ModReloadableRegistriesProvider.create(output, event.getWorldLookupProvider(),
-                event.getReloadableLookupProvider()));
+    @SubscribeEvent
+    public static void gatherDataRegistryEntries(GatherDataRegistryEntriesEvent event) {
+        event.recipe(ModRecipeGenerator::new);
 
-        generator.addProvider(true, new ModSoilTypeTagProvider(output, lookupProvider));
+        event.add(EPRegistries.SOIL_TYPE, EPBOPSoilTypes::bootstrap);
     }
 }

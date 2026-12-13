@@ -3,7 +3,6 @@ package me.jddev0.epbop.datagen;
 import me.jddev0.ep.registry.EPRegistries;
 import me.jddev0.ep.soil.EPSoilTypes;
 import me.jddev0.ep.soil.SoilType;
-import me.jddev0.epbop.EnergizedPowerBOPMod;
 import me.jddev0.epbop.soil.EPBOPSoilTypeTags;
 import me.jddev0.epbop.soil.EPBOPSoilTypes;
 import net.minecraft.core.HolderLookup;
@@ -14,7 +13,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class ModSoilTypeTagProvider extends TagsProvider<SoilType> {
     public ModSoilTypeTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, EPRegistries.SOIL_TYPE, lookupProvider, EnergizedPowerBOPMod.MODID);
+        super(output, EPRegistries.SOIL_TYPE, lookupProvider);
     }
 
     @Override
